@@ -40,7 +40,7 @@ except ImportError:
 # ─────────────────────────────────────────────────────────────────────────────
 BRAND_NAME    = "XMON"
 APP_TITLE     = "XMON Discord Chat Exporter"
-APP_VER       = "v2.0.0 Pro"
+APP_VER       = "v2.0.1 Pro"
 WEBSITE_URL   = "https://xmon4u.github.io"
 GITHUB_URL    = "https://github.com/Xmon4u"
 DISCORD_DEV   = "https://discord.com/developers/applications"
