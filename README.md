@@ -1,5 +1,7 @@
 # Discord Chat Exporter
 
+[Download the Windows ZIP](https://github.com/Xmon4u/Discord-Chat-Exporter/releases/latest). Extract the entire folder and run `DiscordChatExporter.exe`. Keep `_internal` beside it.
+
 Export Discord channel history to TXT, JSON or CSV using a read-only bot workflow. This Python and Tkinter desktop app uses the official Discord REST API v10.
 
 Choose JSON for an exact copy of the exported text. CSV adds a leading apostrophe to cells that could be interpreted as spreadsheet formulas. Filenames include microseconds to distinguish exports made in the same second.
@@ -13,7 +15,7 @@ Discord Chat Exporter connects via a standard Discord Bot account to retrieve ch
 - **Read-Only API Access**: Uses the official Discord REST API v10 without modifying, posting, or deleting server messages.
 - **Multiple Export Formats**:
   - **TXT**: Clean, indented readable transcript with timestamps and user names.
-  - **JSON**: Structured message objects including message IDs, timestamps, authors, embeds, attachments, and reactions.
+  - **JSON**: Structured records with message IDs, timestamps, authors, message content and media URLs.
   - **CSV**: Tabular rows formatted for Excel or spreadsheet analysis.
 - **Message Filtering**: Export complete channel history or filter specifically by webhooks and bots.
 - **Configurable Rate Limiting**: Adjust request throttling to avoid Discord API rate limits during large channel exports.
