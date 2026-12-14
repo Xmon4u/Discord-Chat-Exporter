@@ -1,6 +1,8 @@
 # Discord Chat Exporter
 
-A desktop application for archiving and exporting Discord channel message history using Python, Tkinter, and the official Discord REST API v10.
+Export Discord channel history to TXT, JSON or CSV using a read-only bot workflow. This Python and Tkinter desktop app uses the official Discord REST API v10.
+
+Choose JSON for an exact copy of the exported text. CSV adds a leading apostrophe to cells that could be interpreted as spreadsheet formulas. Filenames include microseconds to distinguish exports made in the same second.
 
 ## Overview
 

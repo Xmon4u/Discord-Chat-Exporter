@@ -323,7 +323,13 @@ class DiscordExporter:
             writer = csv.DictWriter(f, fieldnames=fieldnames)
             writer.writeheader()
             if messages:
-                writer.writerows(messages)
+                for message in messages:
+                    # Keep chat text from becoming a spreadsheet formula.
+                    writer.writerow({
+                        key: "'" + value if isinstance(value, str) and
+                        value.lstrip().startswith(("=", "+", "-", "@")) else value
+                        for key, value in message.items()
+                    })
 
     # ------------------------------------------------------------------
     # Public export pipeline
@@ -353,7 +359,7 @@ class DiscordExporter:
         formatted = [self._format_message(m) for m in filtered]
 
         os.makedirs(output_path, exist_ok=True)
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
         filename = f"export_{self.channel_id}_{timestamp}.{fmt.lower()}"
         filepath = os.path.join(output_path, filename)
 
